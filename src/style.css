@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default Admin Color Scheme — overridden at runtime by src/store/colorScheme.js */
+:root {
+  --ys-bar: #1d2327;
+  --ys-barhover: #2c3338;
+  --ys-bartext: #c3c4c7;
+  --ys-bartextactive: #ffffff;
+  --ys-blue: #2271b1;
+  --ys-bluehover: #135e96;
+  --ys-bluelight: #3582c4;
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  @apply bg-ys-bg text-ys-text text-[13px];
+}
