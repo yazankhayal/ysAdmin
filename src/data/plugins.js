@@ -1,5 +1,7 @@
 import { reactive } from 'vue'
 
+let nextId = 7
+
 export const pluginsState = reactive({
   list: [
     { id: 1, name: 'Akismet Anti-Spam', description: 'Used by millions to protect their sites from spam. It keeps your site protected from spam automatically.', author: 'Automattic', version: '5.3', active: true },
@@ -11,7 +13,29 @@ export const pluginsState = reactive({
   ],
 })
 
+// Catalog of plugins available to install — not yet in the installed list.
+export const pluginCatalog = [
+  { name: 'Jetpack', author: 'Automattic', version: '13.4', description: 'Security, performance, and growth tools, all in one place.' },
+  { name: 'Elementor', author: 'Elementor.com', version: '3.24', description: 'The leading drag-and-drop page builder.' },
+  { name: 'UpdraftPlus', author: 'UpdraftPlus.com', version: '1.24', description: 'Backup and restore your site directly to Dropbox, Google Drive, and more.' },
+  { name: 'MonsterInsights', author: 'MonsterInsights', version: '9.5', description: 'The leading analytics dashboard, right inside your admin.' },
+  { name: 'Smush', author: 'WPMU DEV', version: '3.16', description: 'Compress, optimize, and lazy load images automatically.' },
+  { name: 'Duplicate Post', author: 'Enrico Battocchi', version: '4.5', description: 'Clone posts and pages, or save them as drafts to edit later.' },
+]
+
 export function togglePlugin(id) {
   const idx = pluginsState.list.findIndex(p => p.id === id)
   if (idx !== -1) pluginsState.list[idx].active = !pluginsState.list[idx].active
+}
+
+export function installPlugin(catalogPlugin, activate = false) {
+  const existing = pluginsState.list.find(p => p.name === catalogPlugin.name)
+  if (existing) return existing
+  const plugin = { id: nextId++, name: catalogPlugin.name, description: catalogPlugin.description, author: catalogPlugin.author, version: catalogPlugin.version, active: activate }
+  pluginsState.list.push(plugin)
+  return plugin
+}
+
+export function isInstalledPlugin(name) {
+  return pluginsState.list.some(p => p.name === name)
 }

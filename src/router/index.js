@@ -86,9 +86,39 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/appearance/add',
+    name: 'appearance-add',
+    component: () => import('../views/AppearanceAddTheme.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/appearance/customize',
+    name: 'customize',
+    component: () => import('../views/Customize.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/appearance/widgets',
+    name: 'widgets',
+    component: () => import('../views/Widgets.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/appearance/menus',
+    name: 'menus',
+    component: () => import('../views/Menus.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
     path: '/plugins',
     name: 'plugins',
     component: () => import('../views/Plugins.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/plugins/add',
+    name: 'plugins-add',
+    component: () => import('../views/PluginsAdd.vue'),
     meta: { requiresAuth: true },
   },
   {

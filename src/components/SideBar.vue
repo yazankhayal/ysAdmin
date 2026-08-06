@@ -31,12 +31,19 @@ const menu = [
     key: 'appearance', label: 'Appearance', icon: 'appearance', to: '/appearance',
     children: [
       { label: 'Themes', to: '/appearance' },
-      { label: 'Customize', to: '/appearance' },
-      { label: 'Widgets', to: '/appearance' },
-      { label: 'Menus', to: '/appearance' },
+      { label: 'Add New Theme', to: '/appearance/add' },
+      { label: 'Customize', to: '/appearance/customize' },
+      { label: 'Widgets', to: '/appearance/widgets' },
+      { label: 'Menus', to: '/appearance/menus' },
     ],
   },
-  { key: 'plugins', label: 'Plugins', icon: 'plugins', to: '/plugins' },
+  {
+    key: 'plugins', label: 'Plugins', icon: 'plugins', to: '/plugins',
+    children: [
+      { label: 'Installed Plugins', to: '/plugins' },
+      { label: 'Add New', to: '/plugins/add' },
+    ],
+  },
   {
     key: 'users', label: 'Users', icon: 'users', to: '/users',
     children: [

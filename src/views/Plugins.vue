@@ -36,9 +36,9 @@ function toggle(plugin) {
     <div class="flex items-center justify-between mb-1 flex-wrap gap-2">
       <h1 class="text-2xl font-normal">
         Plugins
-        <a href="#" class="align-middle ml-2 bg-white border border-ys-border text-ys-blue text-xs px-3 py-1.5 rounded-sm hover:border-ys-blue">
+        <router-link to="/plugins/add" class="align-middle ml-2 bg-white border border-ys-border text-ys-blue text-xs px-3 py-1.5 rounded-sm hover:border-ys-blue">
           Add New
-        </a>
+        </router-link>
       </h1>
     </div>
 

@@ -11,7 +11,7 @@ const form = reactive({
   lastName: authState.user.name.split(' ').slice(1).join(' ') ?? '',
   nickname: authState.user.name,
   displayName: authState.user.name,
-  email: 'yazan.khayal@gmail.com',
+  email: 'hello@yazan-khayal.com',
   website: 'https://yazan-khayal.com',
   bio: 'Full-Stack Laravel Engineer. Laravel + Inertia + Vue 3 + Tailwind.',
 })
